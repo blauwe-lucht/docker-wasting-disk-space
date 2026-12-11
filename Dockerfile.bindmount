@@ -1,0 +1,3 @@
+FROM alpine:3.22
+RUN --mount=type=bind,source=payload.tgz,target=/tmp/payload.tgz \
+    tar -xzf /tmp/payload.tgz -C /opt

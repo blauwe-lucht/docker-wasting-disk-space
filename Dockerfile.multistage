@@ -1,0 +1,6 @@
+FROM alpine:3.22 AS extract
+COPY payload.tgz /tmp/payload.tgz
+RUN tar -xzf /tmp/payload.tgz -C /opt
+
+FROM alpine:3.22
+COPY --from=extract /opt/payload /opt/payload
