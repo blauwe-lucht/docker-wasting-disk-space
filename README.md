@@ -44,3 +44,31 @@ still ships the full archive.
    The other images have neither.
 4. The "deleted" tgz is extracted from the naive image, and its checksum
    matches the original.
+
+## Find wasted space in any image
+
+`wasted_space.py` lists the files and folders that a higher layer deletes
+while a lower layer still ships them, largest first:
+
+```sh
+./wasted_space.py wasting-disk-space:naive
+```
+
+```text
+SIZE       COPIES  PATH             ADDED IN  DELETED IN
+100.0 MiB  1       tmp/payload.tgz  L2        L3
+
+Total wasted: 100.0 MiB
+```
+
+It first lists the layers (`L1`, `L2`, ...) with the command that made each
+one. `COPIES` counts every stored copy, so a file that is overwritten and then
+deleted counts twice. `dir/*` means a layer hid all earlier contents of `dir`
+(an opaque whiteout). It needs Python 3.10+ and Docker; it reads the image
+with `docker image save`.
+
+Run the tests (the fixture test builds `tests/fixture.Dockerfile`):
+
+```sh
+python3 -m unittest discover -s tests
+```

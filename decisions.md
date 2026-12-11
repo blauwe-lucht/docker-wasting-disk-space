@@ -14,3 +14,15 @@
 - **Bind-mount and ADD variants included**: they show single-stage
   alternatives to the multistage fix. By default ADD unpacks only local
   archives, not downloaded ones.
+- **Analyzer in Python, demo in Bash**: tracking whiteouts across layers needs
+  state, and `tarfile` reads layer entries exactly; `demo.sh` stays a plain
+  sequence of commands.
+- **Standard library only (`unittest`, `tarfile`, `json`)**: nothing to
+  install.
+- **Pure `find_waste` on in-memory layers**: unit tests cover whiteout rules,
+  including opaque whiteouts that BuildKit does not produce, without Docker.
+- **Scope is deleted files and folders**: files that are overwritten but never
+  deleted also waste space; that is a possible extension.
+- **Fully type-hinted Python, clean under Pyright strict**: Pylance (Pyright)
+  is the available checker; strict mode catches `None` returns such as
+  `tarfile.extractfile()`.
